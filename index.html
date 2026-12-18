@@ -341,6 +341,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer
 .link{border:0;background:none;color:var(--blue);font-size:14px;padding:4px 2px;cursor:pointer;text-decoration:underline}
 .terms{margin-top:8px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:14px;color:var(--sub)}
 .terms p{margin:6px 0 0;line-height:1.7}
+.terms a,footer a{color:var(--blue)}
 .submsg{margin:12px 0 0;font-size:15px;min-height:1.5em}
 .submsg.ok{color:var(--green)}.submsg.err{color:var(--red)}
 @media (max-width:480px){.subrow .pill{width:100%}}
@@ -365,7 +366,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer
       <label class="agree"><input type="checkbox" id="submkt"><span>(선택) 적금 혜택·제휴 소식도 받을래요</span></label>
       <div class="terms" id="subterms" hidden>
         <b>개인정보 수집·이용 안내</b>
-        <p>수집 항목: 이메일 주소<br>이용 목적: 청년미래적금 등 정책 적금 모집 일정 알림 발송<br>보유 기간: 구독을 그만두거나 서비스를 끝낼 때까지 (그 뒤 바로 지워요)<br>동의하지 않아도 되지만, 그러면 알림을 받을 수 없어요.</p>
+        <p>수집 항목: 이메일 주소<br>이용 목적: 청년미래적금 등 정책 적금 모집 일정 알림 발송<br>보유 기간: 구독을 취소하거나 서비스를 끝낼 때까지 (그 뒤 바로 지워요)<br>보관 장소: Google 서버(미국 등 국외)<br>동의하지 않아도 되지만, 그러면 알림을 받을 수 없어요. 만 14세 미만은 신청할 수 없어요.<br><a href="privacy.html">개인정보처리방침 전체 보기</a></p>
       </div>
       <p class="submsg" id="submsg" role="status" aria-live="polite"></p>
     </form>
@@ -386,6 +387,7 @@ footer p{margin:0 0 10px;max-width:64em}
 </style>
 <footer class="wrap">
   <p>2026년 12월 기준. 병사 봉급(이병 75만·일병 90만·상병 120만·병장 150만 원), 장병내일준비적금(월 55만 원 한도, 매칭 100%, 기본 연 5%), 청년미래적금(3년, 월 50만 원, 기여금 6%·12%, 기본금리 5%), 청년주택드림청약(최대 연 4.5%)은 국방부·금융위원회·국토교통부 안내와 은행 상품설명서를 바탕으로 했어요.</p>
+  <p><a href="privacy.html"><b>개인정보처리방침</b></a></p>
   <p>이자는 매달 같은 돈을 넣는 단리 적금으로 계산한 대략적인 값이고, 정부 지원금에 붙는 이자는 뺐어요. 실제 금리·가입 조건·지원금은 은행과 모집 회차마다 다르니 가입 전에 꼭 확인하세요. 이 계산기는 정보 제공용이에요.</p>
 </footer>
 
