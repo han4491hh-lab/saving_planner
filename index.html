@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>20대 적금 플래너</title>
-<meta name="claude:search" content="20대와 입대 예정자를 위한 적금 계산기입니다. 장병내일준비적금, 청년미래적금, 청년주택드림청약, 일반 적금 중 넣을 것을 고르고 월 수입과 생활비를 넣으면 매달 남는 돈과 만기 수령액을 보여 주고, 남는 돈을 넣을 곳을 추천합니다. 흰 바탕에 큰 굵은 제목과 둥근 카드, 폰 화면 모양의 요약이 있는 금융 앱 스타일 화면이고, 스크롤하면 카드가 떠오르고 소개 문장이 단어별로 밝아지는 애니메이션이 있고, 적금마다 자세히 보기 팝업으로 가입 조건을 볼 수 있습니다. 적금 계산기, 저축 플래너, 군적금 계산기라고도 부릅니다.">
+<meta name="claude:search" content="20대와 입대 예정자를 위한 적금 계산기입니다. 장병내일준비적금, 청년미래적금, 청년주택드림청약, 일반 적금 중 넣을 것을 고르고 월 수입과 생활비를 넣으면 매달 남는 돈과 만기 수령액을 보여 주고, 남는 돈을 넣을 곳을 추천합니다. 흰 바탕에 큰 굵은 제목과 둥근 카드, 폰 화면 모양의 요약이 있는 금융 앱 스타일 화면이고, 스크롤하면 카드가 떠오르고 소개 문장이 단어별로 밝아지는 애니메이션이 있고, 적금마다 자세히 보기 팝업으로 가입 조건을 볼 수 있고, 모집 알림을 이메일로 신청하는 칸이 있습니다. 적금 계산기, 저축 플래너, 군적금 계산기라고도 부릅니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#17171c);--soft:light-dark(#f2f4f6,#202027);--card:light-dark(#ffffff,#2c2c35);--ink:light-dark(#191f28,#f9fafb);--sub:light-dark(#4e5968,#c3c6cc);--mute:light-dark(#8b95a1,#7e8590);--line:light-dark(#e5e8eb,#33333d);--blue:#3182f6;--bluebg:light-dark(#e8f3ff,#1d2b45);--red:#f04452;--green:#00b48a;--yellow:#ffb331;--violet:#8b5cf6}
@@ -325,6 +325,25 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer
 .rec .amt{font-size:clamp(20px,2.6vw,24px);font-weight:700;letter-spacing:-.03em;white-space:nowrap}
 @media (max-width:560px){.rec{flex-wrap:wrap}.rec .amt{width:100%;padding-left:64px}}
 .cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px}
+.sub{margin-top:28px;background:var(--card);border-radius:28px;padding:clamp(20px,3vw,32px)}
+.subhead{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.subhead .ic{width:48px;height:48px;background:var(--blue)}
+.subhead h3{font-size:clamp(19px,2.2vw,22px)}
+.subhead p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.subrow{display:flex;gap:10px;flex-wrap:wrap}
+.subrow input[type=email]{flex:1 1 220px;height:52px;border:0;border-radius:14px;background:var(--soft);padding:0 16px;font-size:17px}
+.subrow input[type=email]:focus-visible{outline:0;box-shadow:0 0 0 2px var(--blue)}
+.subrow .pill{border:0;cursor:pointer;flex:0 0 auto}
+.subrow .pill:disabled{opacity:.6;cursor:default}
+.sr,.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.agree{display:flex;align-items:center;gap:10px;margin-top:10px;min-height:40px;font-size:15px;color:var(--sub);cursor:pointer}
+.agree input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.link{border:0;background:none;color:var(--blue);font-size:14px;padding:4px 2px;cursor:pointer;text-decoration:underline}
+.terms{margin-top:8px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:14px;color:var(--sub)}
+.terms p{margin:6px 0 0;line-height:1.7}
+.submsg{margin:12px 0 0;font-size:15px;min-height:1.5em}
+.submsg.ok{color:var(--green)}.submsg.err{color:var(--red)}
+@media (max-width:480px){.subrow .pill{width:100%}}
 </style>
 <section class="sec soft" id="rec">
   <div class="wrap">
@@ -332,6 +351,24 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer
     <p class="lead rv" style="--i:1">정부가 더 얹어 주는 적금부터 채우는 순서로 골랐어요.</p>
     <div class="recs rv" style="--i:2" id="recs"></div>
     <div class="cta rv" style="--i:3"><a class="pill blue" href="#pick">적금 다시 고르기</a></div>
+
+    <form class="sub rv" id="subform" novalidate>
+      <div class="subhead"><span class="ic bell" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.5 15.5A1 1 0 0 0 5.4 17h13.2a1 1 0 0 0 .9-1.5L18 12.6V9a6 6 0 0 0-6-6Zm0 19a2.6 2.6 0 0 0 2.5-2h-5A2.6 2.6 0 0 0 12 22Z" fill="#fff"/></svg></span>
+        <div><h3>청년미래적금 다음 모집, 놓치지 마세요</h3><p>모집이 시작되면 메일로 알려 드려요. 언제든 그만 받을 수 있어요.</p></div></div>
+      <div class="subrow">
+        <label class="sr" for="subemail">이메일</label>
+        <input type="email" id="subemail" name="email" autocomplete="email" inputmode="email" placeholder="이메일 주소" required>
+        <input type="text" id="subweb" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <button type="submit" class="pill blue" id="subbtn">알림 받기</button>
+      </div>
+      <label class="agree"><input type="checkbox" id="subagree"><span>(필수) 개인정보 수집·이용에 동의해요 <button type="button" class="link" id="subdetail">내용 보기</button></span></label>
+      <label class="agree"><input type="checkbox" id="submkt"><span>(선택) 적금 혜택·제휴 소식도 받을래요</span></label>
+      <div class="terms" id="subterms" hidden>
+        <b>개인정보 수집·이용 안내</b>
+        <p>수집 항목: 이메일 주소<br>이용 목적: 청년미래적금 등 정책 적금 모집 일정 알림 발송<br>보유 기간: 구독을 그만두거나 서비스를 끝낼 때까지 (그 뒤 바로 지워요)<br>동의하지 않아도 되지만, 그러면 알림을 받을 수 없어요.</p>
+      </div>
+      <p class="submsg" id="submsg" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -619,6 +656,41 @@ document.querySelectorAll('.more').forEach(btn => btn.addEventListener('click', 
 }));
 $('dclose').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+// 알림 받기 (구글 시트로 저장)
+// ▼ 구글 앱스 스크립트를 배포하고 받은 웹 앱 주소를 아래 따옴표 안에 넣으세요.
+const SUBSCRIBE_URL = 'https://script.google.com/macros/s/AKfycbyklG6E_dxW0dj1PPuTBQ1cu_H5lXeeZY24yNo-kEvMz3pVBTqIbmfPB5ikqEqNYu9MtA/exec';
+$('subdetail').addEventListener('click', () => { $('subterms').hidden = !$('subterms').hidden; });
+$('subform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('submsg'), btn = $('subbtn');
+  const email = $('subemail').value.trim();
+  const say = (t, ok) => { msg.textContent = t; msg.className = 'submsg ' + (ok ? 'ok' : 'err'); };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('이메일 주소를 다시 확인해 주세요.'); $('subemail').focus(); return; }
+  if (!$('subagree').checked) { say('알림을 보내려면 개인정보 수집·이용 동의가 필요해요.'); return; }
+  if (!SUBSCRIBE_URL) { say('아직 저장소가 연결되지 않았어요. (테스트 모드)'); return; }
+  btn.disabled = true; btn.textContent = '신청 중...';
+  const body = JSON.stringify({ email, agree: true, marketing: $('submkt').checked, website: $('subweb').value });
+  try {
+    let ok = true;
+    try {
+      const r = await fetch(SUBSCRIBE_URL, { method: 'POST', body });
+      const j = await r.json(); ok = !!j.ok;
+      if (j.duplicate) { say('이미 신청한 이메일이에요. 모집이 시작되면 알려 드릴게요!', true); }
+      else if (ok) say('신청 완료! 모집이 시작되면 메일로 알려 드릴게요.', true);
+      else say('신청하지 못했어요. 이메일을 확인하고 다시 시도해 주세요.');
+    } catch {
+      // 일부 브라우저에서 응답을 못 읽는 경우: 보내기만 하고 완료로 안내
+      await fetch(SUBSCRIBE_URL, { method: 'POST', mode: 'no-cors', body });
+      say('신청 완료! 모집이 시작되면 메일로 알려 드릴게요.', true);
+    }
+    if (ok) { $('subform').reset(); $('subterms').hidden = true; }
+  } catch {
+    say('인터넷 연결을 확인하고 다시 시도해 주세요.');
+  } finally {
+    btn.disabled = false; btn.textContent = '알림 받기';
+  }
+});
 
 // 카드에 차례로 떠오르는 효과
 document.querySelectorAll('.card').forEach((c, i) => { c.classList.add('rv'); c.style.setProperty('--i', i % 2 + 1); });
